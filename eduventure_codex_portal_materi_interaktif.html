@@ -1,0 +1,1754 @@
+<!-- ... existing code ... -->
+  <!-- =====================================================================
+       VARIABEL TEMA & GAYA KUSTOMISASI (MUDAH DIOTAK-ATIK)
+       Kamu bisa mengubah warna aksen langsung di sini atau lewat tombol
+       "Identitas & Gaya" / "Customizer Bar" di halaman web.
+       ===================================================================== -->
+  <style>
+    :root {
+      --accent-color: #7C3AED;      /* Warna aksen utama (#7C3AED / #6D28D9) */
+      --accent-dark: #6D28D9;       /* Warna aksen lebih gelap untuk teks/hover */
+      --accent-soft: #EDE9FE;       /* Warna aksen lembut (#EDE9FE) */
+      --accent-ring: rgba(124, 58, 237, 0.16);
+    }
+
+    body {
+      background-color: #F5F3FF;
+      color: #1E1B4B;
+      background-image:
+        radial-gradient(at 8% 0%, rgba(196, 181, 253, 0.35) 0px, transparent 50%),
+        radial-gradient(at 92% 8%, rgba(237, 233, 254, 0.55) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(221, 214, 254, 0.45) 0px, transparent 55%);
+    }
+
+    /* Gaya cetak bersih (Print / Simpan PDF) */
+    @media print {
+      header, #customizeBanner, #customizerBar, #categoryTabs, #emptyState, footer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+      }
+      article {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+      }
+    }
+
+    /* Scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EDE9FE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4B5FD;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-color);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Aksen bintang / sparkle halus di latar banner */
+    .twinkle-star {
+      animation: pulseSoft 3.5s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.12); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-violet-200 selection:text-violet-950">
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+<!-- ... existing code ... -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-[#DDD6FE] text-[#6D28D9] text-[11px] font-bold mb-2.5 shadow-2xs">
+              <i class="fa-solid fa-book-open text-amber-500"></i>
+              <span>Portal Materi Kelas 10 &bull; Siap Diperluas ke Kelas 11</span>
+            </div>
+            <button onclick="window.print()" class="no-print px-3 py-1 rounded-full bg-white/85 hover:bg-white border border-[#DDD6FE] text-[#5B557E] hover:text-[#1E1B4B] text-[11px] font-bold transition flex items-center gap-1.5 mb-2.5">
+              <i class="fa-solid fa-print"></i> Cetak / PDF
+            </button>
+          </div>
+          <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] leading-tight">
+            Panduan Materi Lengkap <span style="color: var(--accent-color);">Eduventure</span>
+          </h1>
+          <p id="heroSubtitle" class="mt-2 text-xs sm:text-sm text-[#5B557E] leading-relaxed">
+            Buku panduan materi <strong>Kelas 10</strong> untuk menjawab soal dan tantangan game <strong>Eduventure</strong>. Kamu juga bisa menambah atau mengedit materi <strong>Kelas 11</strong> kapan saja lewat mode edit.
+          </p>
+
+          <!-- Tab Cepat Topik Populer -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-[#1E1B4B]">
+          <span class="w-7 h-7 rounded-lg bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </span>
+          <div>
+            <span class="font-bold text-[#6D28D9]">Mode Edit / Tambah Materi Aktif:</span>
+            <span>Tambah materi <strong>Kelas 11</strong> atau edit kartu materi yang ada. Perubahan tersimpan otomatis di browser (<code class="text-xs bg-white/80 px-1.5 py-0.5 rounded border border-[#DDD6FE]">localStorage</code>).</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="openAddCardModal('Kelas 11')" class="px-3.5 py-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-graduation-cap"></i> + Tambah Materi Kelas 11
+          </button>
+          <button onclick="openAddCardModal('Kelas 10')" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#F5F3FF] text-[#6D28D9] border border-[#DDD6FE] text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i> + Tambah Materi Kelas 10
+          </button>
+          <button onclick="exportStandaloneHtml()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#F5F3FF] text-[#1E1B4B] border border-[#DDD6FE] text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-download text-[#6D28D9]"></i> Unduh HTML Jadi
+          </button>
+          <button onclick="exportJsonData()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#F5F3FF] text-[#1E1B4B] border border-[#DDD6FE] text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-file-code text-[#6D28D9]"></i> Unduh JSON
+          </button>
+          <button onclick="resetAllToDefault()" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i> Reset ke Bawaan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA: PENCARIAN, FILTER JENJANG & MAPEL, SERTA GRID KARTU    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Bar Pencarian & Filter Jenjang Kelas + Mata Pelajaran -->
+    <section class="bg-white/95 backdrop-blur rounded-2xl border border-[#DDD6FE] shadow-sm p-4 sm:p-5 mb-6">
+      <div class="flex flex-col lg:flex-row gap-3.5 items-stretch lg:items-center justify-between">
+        <!-- Kolom Pencarian Instan -->
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#7C3AED] text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearchInput()"
+            placeholder="Cari kode pos (KIM-01, FIS-02, INF-02, MAT-01, BIO-01), jenjang, rumus, atau materi..."
+            class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[var(--accent-ring)] text-sm text-[#1E1B4B] placeholder-[#7C749E] transition"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            title="Hapus pencarian"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#6D28D9] text-xs items-center justify-center transition"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Filter Jenjang Kelas (Semua Jenjang, Kelas 10, Kelas 11) + Aksi Tampilan -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+          <div class="inline-flex p-1 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE]" role="group" aria-label="Filter Jenjang Kelas">
+            <button
+              type="button"
+              data-grade="ALL"
+              onclick="selectGrade('ALL')"
+              class="grade-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#7C3AED] text-white shadow-2xs"
+            >
+              Semua Jenjang
+            </button>
+            <button
+              type="button"
+              data-grade="Kelas 10"
+              onclick="selectGrade('Kelas 10')"
+              class="grade-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5B557E] hover:text-[#1E1B4B]"
+            >
+              Kelas 10
+            </button>
+            <button
+              type="button"
+              data-grade="Kelas 11"
+              onclick="selectGrade('Kelas 11')"
+              class="grade-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5B557E] hover:text-[#1E1B4B]"
+            >
+              Kelas 11
+            </button>
+          </div>
+          <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] leading-tight">
+            Panduan Materi Lengkap <span style="color: var(--accent-color);">Eduventure</span>
+          </h1>
+          <p id="heroSubtitle" class="mt-2 text-xs sm:text-sm text-[#5B557E] leading-relaxed">
+            Template siap ubah untuk pendamping game <strong>Eduventure</strong>. Ubah identitas, warna aksen, atau isi kartu materi sesuai gaya kelompokmu—lalu cari kode zona atau kata kunci saat bermain.
+          </p>
+
+          <!-- Tab Cepat Topik Populer -->
+<!-- ... existing code ... -->
+  <!-- ===================================================================== -->
+  <!-- CUSTOMIZER BAR RINGKAS (SELALU SIAP DIPAKAI TANPA RIBET)              -->
+  <!-- ===================================================================== -->
+  <section id="customizerBar" class="bg-white/90 border-b border-[#DDD6FE]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-extrabold text-[#6D28D9] flex items-center gap-1.5 mr-1">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Customizer Cepat:
+        </span>
+        <input
+          type="text"
+          id="barTitleInput"
+          placeholder="Judul halaman..."
+          oninput="liveUpdateFromBar()"
+          class="px-2.5 py-1.5 rounded-lg bg-[#F5F3FF] border border-[#DDD6FE] text-[#1E1B4B] font-semibold w-44 sm:w-52 focus:outline-none focus:border-[#7C3AED]"
+        />
+        <input
+          type="text"
+          id="barTeamInput"
+          placeholder="Nama tim / kelas..."
+          oninput="liveUpdateFromBar()"
+          class="px-2.5 py-1.5 rounded-lg bg-[#F5F3FF] border border-[#DDD6FE] text-[#1E1B4B] w-36 sm:w-44 focus:outline-none focus:border-[#7C3AED]"
+        />
+        <input
+          type="url"
+          id="barGameUrlInput"
+          placeholder="Link game Eduventure..."
+          oninput="liveUpdateFromBar()"
+          class="px-2.5 py-1.5 rounded-lg bg-[#F5F3FF] border border-[#DDD6FE] text-[#1E1B4B] w-44 sm:w-52 focus:outline-none focus:border-[#7C3AED]"
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-bold text-[#5B557E]">Aksen:</span>
+        <button type="button" onclick="pickAccent('#7C3AED', '#6D28D9', '#EDE9FE')" class="px-2.5 py-1 rounded-lg border border-[#DDD6FE] bg-[#F5F3FF] hover:bg-white font-bold text-[#1E1B4B] flex items-center gap-1.5" title="Ungu Pastel (#7C3AED)">
+          <span class="w-3 h-3 rounded-full bg-[#7C3AED]"></span> #7C3AED
+        </button>
+        <button type="button" onclick="pickAccent('#6D28D9', '#5B21B6', '#EDE9FE')" class="px-2.5 py-1 rounded-lg border border-[#DDD6FE] bg-[#F5F3FF] hover:bg-white font-bold text-[#1E1B4B] flex items-center gap-1.5" title="Ungu Tua (#6D28D9)">
+          <span class="w-3 h-3 rounded-full bg-[#6D28D9]"></span> #6D28D9
+        </button>
+        <button type="button" onclick="pickAccent('#8B5CF6', '#6D28D9', '#F3E8FF')" class="px-2.5 py-1 rounded-lg border border-[#DDD6FE] bg-[#F5F3FF] hover:bg-white font-bold text-[#1E1B4B] flex items-center gap-1.5" title="Lilac Lembut (#8B5CF6)">
+          <span class="w-3 h-3 rounded-full bg-[#8B5CF6]"></span> #8B5CF6
+        </button>
+        <span class="h-4 w-[1px] bg-[#DDD6FE] mx-0.5 hidden sm:inline-block"></span>
+        <button type="button" onclick="openAddCardModal()" class="px-2.5 py-1.5 rounded-lg bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#6D28D9] font-bold flex items-center gap-1 transition">
+          <i class="fa-solid fa-plus"></i> Kartu Baru
+        </button>
+        <button type="button" onclick="exportStandaloneHtml()" class="px-2.5 py-1.5 rounded-lg text-white font-bold flex items-center gap-1 transition" style="background-color: var(--accent-color);">
+          <i class="fa-solid fa-download"></i> Ekspor HTML
+        </button>
+        <button type="button" onclick="exportJsonData()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#F5F3FF] border border-[#DDD6FE] text-[#1E1B4B] font-bold flex items-center gap-1 transition">
+          <i class="fa-solid fa-file-code text-[#6D28D9]"></i> JSON
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL TOOLBAR MODE CUSTOMIZE (MUNCUL SAAT MODE CUSTOMIZE AKTIF)        -->
+  <!-- ===================================================================== -->
+  <div id="customizeBanner" class="hidden bg-[#EDE9FE] border-b border-[#C4B5FD]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-[#1E1B4B]">
+        <span class="w-7 h-7 rounded-lg bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </span>
+        <div>
+          <span class="font-bold text-[#6D28D9]">Mode Edit / Tambah Materi Aktif:</span>
+          <span>Tambah materi <strong>Kelas 12</strong> atau edit kartu materi yang ada. Perubahan tersimpan otomatis di browser (<code class="text-xs bg-white/80 px-1.5 py-0.5 rounded border border-[#DDD6FE]">localStorage</code>).</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="openAddCardModal('Kelas 12')" class="px-3.5 py-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+          <i class="fa-solid fa-graduation-cap"></i> + Tambah Materi Kelas 12
+        </button>
+        <button onclick="openAddCardModal('Kelas 10')" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#F5F3FF] text-[#6D28D9] border border-[#DDD6FE] text-xs font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-plus"></i> + Tambah Materi Kelas 10
+        </button>
+        <button onclick="exportStandaloneHtml()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#F5F3FF] text-[#1E1B4B] border border-[#DDD6FE] text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-download text-[#6D28D9]"></i> Unduh HTML Jadi
+        </button>
+        <button onclick="exportJsonData()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#F5F3FF] text-[#1E1B4B] border border-[#DDD6FE] text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-file-code text-[#6D28D9]"></i> Unduh JSON
+        </button>
+        <button onclick="resetAllToDefault()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate-left"></i> Reset ke Bawaan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA: PENCARIAN, FILTER JENJANG & MAPEL, SERTA GRID KARTU    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Bar Pencarian & Filter Jenjang Kelas + Mata Pelajaran -->
+    <section class="bg-white/95 backdrop-blur rounded-2xl border border-[#DDD6FE] shadow-sm p-4 sm:p-5 mb-6">
+      <div class="flex flex-col lg:flex-row gap-3.5 items-stretch lg:items-center justify-between">
+        <!-- Kolom Pencarian Instan -->
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#7C3AED] text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearchInput()"
+            placeholder="Cari kode pos (KIM-01, FIS-02, INF-02, MAT-01, BIO-01), jenjang, rumus, atau materi..."
+            class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[var(--accent-ring)] text-sm text-[#1E1B4B] placeholder-[#7C749E] transition"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            title="Hapus pencarian"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#6D28D9] text-xs items-center justify-center transition"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Filter Jenjang Kelas (Semua Jenjang, Kelas 10, Kelas 12) + Aksi Tampilan -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+          <div class="inline-flex p-1 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE]" role="group" aria-label="Filter Jenjang Kelas">
+            <button
+              type="button"
+              data-grade="ALL"
+              onclick="selectGrade('ALL')"
+              class="grade-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#7C3AED] text-white shadow-2xs"
+            >
+              Semua Jenjang
+            </button>
+            <button
+              type="button"
+              data-grade="Kelas 10"
+              onclick="selectGrade('Kelas 10')"
+              class="grade-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5B557E] hover:text-[#1E1B4B]"
+            >
+              Kelas 10
+            </button>
+            <button
+              type="button"
+              data-grade="Kelas 12"
+              onclick="selectGrade('Kelas 12')"
+              class="grade-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5B557E] hover:text-[#1E1B4B]"
+            >
+              Kelas 12
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs">
+            <span id="resultCount" class="px-3 py-2 rounded-xl bg-[#EDE9FE] text-[#6D28D9] font-bold whitespace-nowrap">
+              Memuat materi...
+            </span>
+            <button
+              onclick="toggleAllDetails()"
+              id="toggleAllBtn"
+              class="px-3 py-2 rounded-xl bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#1E1B4B] border border-[#DDD6FE] font-semibold transition flex items-center gap-1.5 whitespace-nowrap"
+              title="Perluas atau ciutkan semua detail kartu"
+            >
+              <i class="fa-solid fa-angles-down text-[#7C3AED]"></i>
+              <span id="toggleAllLabel">Perluas Semua</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Filter 5 Mata Pelajaran -->
+      <div id="categoryTabs" class="mt-4 pt-3.5 border-t border-[#EDE9FE] flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Diisi otomatis via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Grid Kartu Materi -->
+    <section id="cardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Kartu materi dirender oleh JavaScript -->
+    </section>
+
+    <!-- Tampilan Kosong Saat Pencarian / Filter Tidak Ditemukan -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-[#DDD6FE] p-10 text-center my-6 shadow-xs">
+      <div class="w-14 h-14 rounded-2xl bg-[#EDE9FE] text-[#7C3AED] flex items-center justify-center text-2xl mx-auto mb-3">
+        <i class="fa-solid fa-compass-drafting"></i>
+      </div>
+      <h3 class="text-lg font-bold text-[#1E1B4B]">Materi tidak ditemukan</h3>
+      <p class="text-sm text-[#5B557E] mt-1 max-w-md mx-auto">
+        Coba kata kunci lain (seperti <span class="font-semibold text-[#6D28D9]">KIM-01</span>, <span class="font-semibold text-[#6D28D9]">GLBB</span>, <span class="font-semibold text-[#6D28D9]">biner</span>, <span class="font-semibold text-[#6D28D9]">diskriminan</span>, atau <span class="font-semibold text-[#6D28D9]">fungi</span>), ganti jenjang kelas, atau reset filter.
+      </p>
+      <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold transition">
+        Tampilkan Semua Materi
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white/90 border-t border-[#DDD6FE] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5B557E]">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#7C3AED]"></span>
+        <span><strong>Eduventure Codex</strong> &bull; <span id="footerTeamText">Tim Eduventure</span> &bull; Materi Kelas 10 &amp; Kelas 11</span>
+      </div>
+      <div>
+        Gunakan <kbd class="px-1.5 py-0.5 rounded bg-[#EDE9FE] text-[#6D28D9] font-mono text-[11px]">/</kbd> untuk fokus ke kolom pencarian.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL TAMBAH / EDIT KARTU MATERI (KELAS 10 & KELAS 11)               -->
+  <!-- ===================================================================== -->
+  <div id="cardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1E1B4B]/45 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-[#DDD6FE] shadow-2xl max-w-2xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-[#EDE9FE]">
+        <h3 id="cardModalTitle" class="text-lg font-extrabold text-[#1E1B4B] flex items-center gap-2">
+          <i class="fa-solid fa-file-pen text-[#7C3AED]"></i>
+          <span>Tambah Kartu Materi Baru</span>
+        </h3>
+        <button onclick="closeCardModal()" class="w-8 h-8 rounded-lg hover:bg-[#F5F3FF] text-[#5B557E] flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="cardForm" onsubmit="saveCardFromModal(event)" class="mt-4 space-y-4 text-xs sm:text-sm">
+        <input type="hidden" id="editCardId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-[#1E1B4B] mb-1">Jenjang Kelas</label>
+            <select id="cardGrade" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-semibold text-[#1E1B4B]">
+              <option value="Kelas 11">Kelas 11</option>
+              <option value="Kelas 10">Kelas 10</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-[#1E1B4B] mb-1">Mata Pelajaran</label>
+            <select id="cardSubject" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-semibold text-[#1E1B4B]">
+              <option value="Kimia">Kimia</option>
+              <option value="Fisika">Fisika</option>
+              <option value="Informatika">Informatika</option>
+              <option value="Matematika">Matematika</option>
+              <option value="Biologi">Biologi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-[#1E1B4B] mb-1">Kode Pos / Modul</label>
+            <input type="text" id="cardCode" required placeholder="Misal: KIM-11-01 / MAT-11-01" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Judul Topik Materi</label>
+          <input type="text" id="cardTitle" required placeholder="Contoh: Termokimia & Perubahan Entalpi Kelas 11" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none" />
+        </div>
+          <div>
+            <label class="block font-bold text-[#1E1B4B] mb-1">Mata Pelajaran</label>
+            <select id="cardSubject" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-semibold text-[#1E1B4B]">
+              <option value="Kimia">Kimia</option>
+              <option value="Fisika">Fisika</option>
+              <option value="Informatika">Informatika</option>
+              <option value="Matematika">Matematika</option>
+              <option value="Biologi">Biologi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-[#1E1B4B] mb-1">Kode Pos / Modul</label>
+            <input type="text" id="cardCode" required placeholder="Misal: KIM-12-01 / MAT-12-01" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Judul Topik Materi</label>
+          <input type="text" id="cardTitle" required placeholder="Contoh: Sel Volta & Elektrokimia Kelas 12" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Ringkasan Konsep Inti</label>
+          <textarea id="cardSummary" rows="3" required placeholder="Tuliskan penjelasan inti materi yang mudah dipahami saat menjawab soal game..." class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-[#1E1B4B] mb-1">Rumus / Aturan Kunci</label>
+            <input type="text" id="cardFormula" placeholder="Misal: E°sel = E°katoda - E°anoda" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-mono text-xs" />
+          </div>
+          <div>
+            <label class="block font-bold text-[#1E1B4B] mb-1">Teks Salin Rumus Cepat</label>
+            <input type="text" id="cardFormulaCopy" placeholder="Teks polos saat tombol Salin diklik" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-mono text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Contoh Penerapan / Perhitungan</label>
+          <textarea id="cardExample" rows="2" placeholder="Contoh langkah penyelesaian soal atau studi kasus..." class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Petunjuk Misi di Game Eduventure</label>
+          <input type="text" id="cardHint" placeholder="Petunjuk bagaimana materi ini dipakai di pos/level game..." class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#EDE9FE]">
+          <button type="button" onclick="closeCardModal()" class="px-4 py-2 rounded-xl bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#5B557E] font-semibold transition">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-check"></i> Simpan Kartu Materi
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PENGATURAN IDENTITAS & LINK GAME                                -->
+  <!-- ===================================================================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1E1B4B]/45 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-[#DDD6FE] shadow-2xl max-w-lg w-full p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-[#EDE9FE]">
+        <h3 class="text-lg font-extrabold text-[#1E1B4B] flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-[#7C3AED]"></i>
+          <span>Identitas Proyek &amp; Tautan Game</span>
+        </h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg hover:bg-[#F5F3FF] text-[#5B557E] flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveSettingsFromModal(event)" class="mt-4 space-y-3.5 text-xs sm:text-sm">
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Nama Tim / Kelompok</label>
+          <input type="text" id="setTeamName" required class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Kelas / Mata Pelajaran ASAS</label>
+          <input type="text" id="setClassInfo" required class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Judul Utama Halaman</label>
+          <input type="text" id="setHeroTitle" required class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Link Game Eduventure (URL)</label>
+          <input type="url" id="setGameUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#1E1B4B] mb-1">Warna Aksen Tema</label>
+          <div class="flex items-center gap-3">
+            <input type="color" id="setAccentColor" value="#7C3AED" class="w-12 h-10 rounded-lg border border-[#DDD6FE] cursor-pointer bg-transparent" />
+            <span class="text-xs text-[#5B557E]">Bawaan estetik: <code class="font-mono text-[#6D28D9]">#7C3AED</code> / <code class="font-mono text-[#6D28D9]">#6D28D9</code></span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#EDE9FE]">
+          <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#5B557E] font-semibold transition">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold shadow-sm transition">
+            Simpan Pengaturan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PELUNCUR GAME EDUVENTURE                                        -->
+  <!-- ===================================================================== -->
+  <div id="gameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1E1B4B]/45 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-[#DDD6FE] shadow-2xl max-w-md w-full p-6 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-[#EDE9FE] text-[#7C3AED] flex items-center justify-center text-2xl mx-auto mb-3">
+        <i class="fa-solid fa-gamepad"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-[#1E1B4B]">Portal Game Eduventure</h3>
+      <p id="gameModalDesc" class="text-xs sm:text-sm text-[#5B557E] mt-1.5">
+        Hubungkan tautan game Eduventure kelompokmu agar pemain dapat membuka game dan mencari materi panduan di halaman ini.
+      </p>
+
+      <div class="mt-4 text-left">
+        <label class="block text-xs font-bold text-[#1E1B4B] mb-1">URL Game Eduventure</label>
+        <input type="url" id="quickGameUrlInput" placeholder="https://contoh-link-game-eduventure.com" class="w-full px-3 py-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none text-xs sm:text-sm" />
+      </div>
+
+      <div class="mt-5 flex flex-col sm:flex-row gap-2 justify-center">
+        <button onclick="saveAndLaunchGame()" class="flex-1 px-4 py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Simpan &amp; Buka Game
+        </button>
+        <button onclick="closeGameModal()" class="px-4 py-2.5 rounded-xl bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#5B557E] text-xs sm:text-sm font-semibold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DATA MATERI KELAS 10 (DOKUMEN RANGKUMAN KELOMPOK) & LOGIKA APLIKASI -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      cards: 'eduventure_codex_cards_v2',
+      settings: 'eduventure_codex_settings_v2'
+    };
+
+    const DEFAULT_SETTINGS = {
+      teamName: 'Tim Eduventure ASAS',
+      classInfo: 'Kolaborasi 5 Mapel • Kelas 10 (Siap Tambah Kelas 11)',
+      heroTitle: 'Panduan Materi Lengkap Eduventure',
+      gameUrl: '',
+      accentColor: '#7C3AED',
+      accentDark: '#6D28D9',
+      accentSoft: '#EDE9FE'
+    };
+
+    const SUBJECT_META = {
+      Kimia: {
+        icon: 'fa-flask-vial',
+        badgeBg: 'bg-purple-100 text-purple-800 border-purple-200',
+        accentBorder: 'border-l-purple-500',
+        dot: 'bg-purple-500'
+      },
+      Fisika: {
+        icon: 'fa-atom',
+        badgeBg: 'bg-violet-100 text-violet-800 border-violet-200',
+        accentBorder: 'border-l-violet-500',
+        dot: 'bg-violet-500'
+      },
+      Informatika: {
+        icon: 'fa-microchip',
+        badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        accentBorder: 'border-l-indigo-500',
+        dot: 'bg-indigo-500'
+      },
+      Matematika: {
+        icon: 'fa-square-root-variable',
+        badgeBg: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
+        accentBorder: 'border-l-fuchsia-500',
+        dot: 'bg-fuchsia-500'
+      },
+      Biologi: {
+        icon: 'fa-seedling',
+        badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        accentBorder: 'border-l-emerald-500',
+        dot: 'bg-emerald-500'
+      }
+    };
+
+    /* Seluruh 14 kartu materi Kelas 10 dari dokumen Rangkuman Materi kelompok */
+    const DEFAULT_CARDS = [
+      // ==================== 1. KIMIA (KELAS 10) ====================
+      {
+        id: 'kim-01',
+        grade: 'Kelas 10',
+        subject: 'Kimia',
+        code: 'KIM-01',
+        title: 'Struktur Atom & Sistem Periodik Unsur (SPU)',
+        summary: 'Atom tersusun atas inti atom (proton bermuatan + dan neutron netral) yang dikelilingi elektron bermuatan -. Nomor atom (Z) menunjukkan jumlah proton (sama dengan jumlah elektron pada atom netral), sedangkan nomor massa (A) adalah jumlah proton + neutron. Letak unsur pada SPU ditentukan oleh periode (jumlah kulit elektron) dan golongan (elektron valensi untuk golongan utama/A).',
+        formula: 'A = p + n  |  Z = p = e⁻ (netral)  |  Maks. elektron kulit = 2n²',
+        formulaCopy: 'A = p + n | Z = p = e- (netral) | Maks. elektron kulit = 2n^2',
+        example: 'Unsur ²⁷₁₃Al memiliki Z = 13 (13 proton, 13 elektron) dan A = 27 (neutron = 27 - 13 = 14). Konfigurasi kulit: 2, 8, 3 → Periode 3, Golongan IIIA.',
+        hint: 'Gunakan nomor atom dan konfigurasi kulit/subkulit untuk menentukan periode, golongan, serta kecenderungan jari-jari atom, energi ionisasi, afinitas elektron, dan keelektronegatifan.',
+        table: {
+          caption: 'Ringkasan Tren Sifat Keperiodikan Unsur (SPU)',
+          headers: ['Sifat Keperiodikan', 'Dari Kiri ke Kanan (Satu Periode)', 'Dari Atas ke Bawah (Satu Golongan)'],
+          rows: [
+            ['Jari-jari Atom', 'Mengecil (muatan inti efektif bertambah, tarikan makin kuat)', 'Membesar (jumlah kulit elektron bertambah)'],
+            ['Energi Ionisasi', 'Cenderung membesar (elektron makin sukar dilepas)', 'Cenderung mengecil (elektron valensi makin jauh dari inti)'],
+            ['Keelektronegatifan', 'Cenderung membesar (kecenderungan menarik elektron makin kuat)', 'Cenderung mengecil']
+          ]
+        }
+      },
+      {
+        id: 'kim-02',
+        grade: 'Kelas 10',
+        subject: 'Kimia',
+        code: 'KIM-02',
+        title: 'Ikatan Kimia & Struktur Lewis',
+        summary: 'Atom berikatan agar mencapai kestabilan konfigurasi elektron seperti gas mulia: kaidah duplet (2 elektron valensi, misal He/H/Li) dan oktet (8 elektron valensi). Ikatan ion terjadi karena serah-terima elektron (logam + nonlogam), ikatan kovalen terjadi karena pemakaian bersama pasangan elektron (nonlogam + nonlogam: tunggal, rangkap dua, rangkap tiga, atau kovalen koordinasi), dan kepolaran molekul dipengaruhi simetri bentuk serta perbedaan keelektronegatifan.',
+        formula: 'PEI = Pasangan Elektron Ikatan  |  PEB = Pasangan Elektron Bebas',
+        formulaCopy: 'PEI = Pasangan Elektron Ikatan | PEB = Pasangan Elektron Bebas',
+        example: '¹¹Na (2, 8, 1) melepas 1 e⁻ menjadi Na⁺ dan ¹⁷Cl (2, 8, 7) menerima 1 e⁻ menjadi Cl⁻ membentuk ikatan ion pada NaCl; sedangkan H₂O memiliki 2 PEI dan 2 PEB (molekul polar).',
+        hint: 'Gambarkan titik/silang elektron valensi (struktur Lewis) untuk membedakan ikatan ion, kovalen tunggal/rangkap/koordinasi, serta sifat polar vs nonpolar.',
+        table: null
+      },
+      {
+        id: 'kim-03',
+        grade: 'Kelas 10',
+        subject: 'Kimia',
+        code: 'KIM-03',
+        title: 'Variasi Senyawa Kimia di Kehidupan Sehari-hari',
+        summary: 'Berbagai zat di sekitar kita memiliki rumus kimia dan fungsi spesifik—mulai dari air, garam dapur, gula pasir, pemutih, hingga asam cuka dan soda kue. Mengenal rumus kimia serta jenis ikatannya membantu mengidentifikasi zat pada soal studi kasus laboratorium dan kehidupan sehari-hari.',
+        formula: 'Rumus Kimia menunjukkan jenis atom & perbandingan jumlah atom penyusun',
+        formulaCopy: 'Rumus Kimia menunjukkan jenis atom & perbandingan jumlah atom penyusun',
+        example: 'Garam dapur adalah NaCl (ikatan ion), gula pasir adalah sukrosa C₁₂H₂₂O₁₁ (ikatan kovalen), dan cuka makan mengandung asam asetat CH₃COOH.',
+        hint: 'Cocokkan nama bahan sehari-hari pada soal game dengan rumus kimia dan karakteristik senyawanya pada tabel di bawah ini.',
+        table: {
+          caption: 'Tabel 14 Senyawa Kimia Sehari-hari',
+          headers: ['No', 'Nama Umum / Sehari-hari', 'Nama Kimia', 'Rumus Kimia'],
+          rows: [
+            ['1', 'Air', 'Dihidrogen monoksida', 'H₂O'],
+            ['2', 'Garam dapur', 'Natrium klorida', 'NaCl'],
+            ['3', 'Gula pasir', 'Sukrosa', 'C₁₂H₂₂O₁₁'],
+            ['4', 'Asam cuka (cuka makan)', 'Asam asetat / asam etanoat', 'CH₃COOH'],
+            ['5', 'Soda kue / baking soda', 'Natrium bikarbonat', 'NaHCO₃'],
+            ['6', 'Pemutih pakaian cair', 'Natrium hipoklorit', 'NaClO'],
+            ['7', 'Alkohol medis / etanol', 'Etanol', 'C₂H₅OH'],
+            ['8', 'Gas elpiji (komponen utama)', 'Propana & Butana', 'C₃H₈ & C₄H₁₀'],
+            ['9', 'Kapur sirih / kapur tohor', 'Kalsium hidroksida / Kalsium oksida', 'Ca(OH)₂ / CaO'],
+            ['10', 'Karbon dioksida (gas bersoda)', 'Karbon dioksida', 'CO₂'],
+            ['11', 'Amonia pembersih', 'Amonia', 'NH₃'],
+            ['12', 'Asam lambung', 'Asam klorida', 'HCl'],
+            ['13', 'Kaporit kolam renang', 'Kalsium hipoklorit', 'Ca(ClO)₂'],
+            ['14', 'Glukosa (gula darah)', 'Glukosa', 'C₆H₁₂O₆']
+          ]
+        }
+      },
+
+      // ==================== 2. FISIKA (KELAS 10) ====================
+      {
+        id: 'fis-01',
+        grade: 'Kelas 10',
+        subject: 'Fisika',
+        code: 'FIS-01',
+        title: 'Variabel Gerak & Persamaan GLB / GLBB',
+        summary: 'Kinematika menelaah gerak tanpa mempersoalkan penyebabnya. Posisi (x), perpindahan (Δx, besaran vektor), jarak (s, besaran skalar), kecepatan rata-rata (v̄ = Δx/Δt), kelajuan, dan percepatan (a = Δv/Δt) menjadi dasar Gerak Lurus Beraturan (GLB: a = 0, v tetap) dan Gerak Lurus Berubah Beraturan (GLBB: a tetap).',
+        formula: 'GLB: s = v · t   |   GLBB: vₜ = v₀ + a·t ,  s = v₀·t + ½·a·t² ,  vₜ² = v₀² + 2·a·s',
+        formulaCopy: 'GLB: s = v * t | GLBB: vt = v0 + a*t, s = v0*t + 0.5*a*t^2, vt^2 = v0^2 + 2*a*s',
+        example: 'Benda bergerak dari diam (v₀ = 0 m/s) dengan percepatan a = 2 m/s² selama t = 4 s → vₜ = 0 + 2×4 = 8 m/s dan s = 0 + ½×2×4² = 16 m.',
+        hint: 'Perhatikan tanda percepatan: a > 0 berarti dipercepat, a < 0 berarti diperlambat hingga berhenti (vₜ = 0).',
+        table: null
+      },
+      {
+        id: 'fis-02',
+        grade: 'Kelas 10',
+        subject: 'Fisika',
+        code: 'FIS-02',
+        title: 'Tabel Simulasi GLB / GLBB & Grafik s-t, v-t, a-t',
+        summary: 'Pada GLB, grafik posisi/jarak terhadap waktu (s-t) berupa garis lurus miring menanjak, grafik kecepatan (v-t) berupa garis lurus mendatar, dan percepatan (a-t) berimpit di nol. Pada GLBB dipercepat (v₀ = 0), grafik v-t naik linier dan grafik s-t melengkung ke atas (parabola).',
+        formula: 'Luas daerah di bawah grafik (v–t) = Perpindahan (Δx)  |  Gradien (v–t) = Percepatan (a)',
+        formulaCopy: 'Luas daerah grafik (v-t) = Perpindahan | Gradien grafik (v-t) = Percepatan',
+        example: 'Pada simulasi GLBB (v₀ = 0, a = 3 m/s²): di t = 0 s (v = 0 m/s, s = 0 m), t = 1 s (v = 3 m/s, s = 1,5 m), t = 2 s (v = 6 m/s, s = 6 m), t = 3 s (v = 9 m/s, s = 13,5 m).',
+        hint: 'Baca nilai s, v, dan a pada tiap detik di tabel simulasi berikut untuk mencocokkan bentuk grafik s-t, v-t, dan a-t pada soal game.',
+        table: {
+          caption: 'Tabel 1 — Simulasi GLB (v = 6 m/s, a = 0 m/s²)',
+          headers: ['Waktu t (s)', 'Posisi / Jarak s (m)', 'Kecepatan v (m/s)', 'Percepatan a (m/s²)'],
+          rows: [
+            ['0', '0', '6', '0'],
+            ['1', '6', '6', '0'],
+            ['2', '12', '6', '0'],
+            ['3', '18', '6', '0'],
+            ['4', '24', '6', '0']
+          ]
+        },
+        extraTable: {
+          caption: 'Tabel 2 & 3 — Simulasi GLBB Dipercepat (v₀ = 0, a = 2 m/s²) & Diperlambat (v₀ = 12 m/s, a = -3 m/s²)',
+          headers: ['t (s)', 'GLBB Dipercepat: v (m/s) & s (m)', 'GLBB Diperlambat: v (m/s) & s (m)'],
+          rows: [
+            ['0', 'v = 0 m/s  |  s = 0 m', 'v = 12 m/s  |  s = 0 m'],
+            ['1', 'v = 2 m/s  |  s = 1 m', 'v = 9 m/s   |  s = 10,5 m'],
+            ['2', 'v = 4 m/s  |  s = 4 m', 'v = 6 m/s   |  s = 18 m'],
+            ['3', 'v = 6 m/s  |  s = 9 m', 'v = 3 m/s   |  s = 22,5 m'],
+            ['4', 'v = 8 m/s  |  s = 16 m', 'v = 0 m/s (berhenti) |  s = 24 m']
+          ]
+        }
+      },
+      {
+        id: 'fis-03',
+        grade: 'Kelas 10',
+        subject: 'Fisika',
+        code: 'FIS-03',
+        title: 'Fenomena Kinematika di Kehidupan Nyata',
+        summary: 'Konsep gerak lurus muncul dalam berbagai aktivitas sehari-hari: kendaraan yang melaju konstan di jalan tol lengang (mendekati GLB), mobil mengerem saat mendekati lampu lalu lintas (GLBB diperlambat), atau kendaraan berakselerasi saat lampu hijau menyala (GLBB dipercepat).',
+        formula: 'Jarak total pengereman = s_reaksi (v · t_reaksi) + s_pengereman (v² / 2a)',
+        formulaCopy: 'Jarak total pengereman = (v * t_reaksi) + (v^2 / (2 * a))',
+        example: 'Mobil melaju 20 m/s lalu direm hingga berhenti (vₜ = 0) dengan perlambatan 5 m/s² → jarak tempuh saat pengereman s = (0 - 20²) / (2 × -5) = 400 / 10 = 40 m.',
+        hint: 'Identifikasi apakah kondisi soal menggambarkan kecepatan konstan, mulai bergerak dari diam, atau mengerem hingga berhenti.',
+        table: null
+      },
+
+      // ==================== 3. INFORMATIKA (KELAS 10) ====================
+      {
+        id: 'inf-01',
+        grade: 'Kelas 10',
+        subject: 'Informatika',
+        code: 'INF-01',
+        title: 'Komponen & Diagram IPO Sistem Absensi',
+        summary: 'Sistem absensi berbasis kartu/RFID bekerja melalui alur Input → Process → Output (IPO). Input menerima identitas siswa/kartu dan waktu tap; Process memvalidasi ID, mencocokkan data siswa, dan mencatat status hadir/terlambat; Output menampilkan notifikasi layar/suara serta merekap laporan kehadiran.',
+        formula: 'INPUT (ID Kartu, Waktu)  ──▶  PROCESS (Validasi & Catat)  ──▶  OUTPUT (Status & Rekap)',
+        formulaCopy: 'INPUT (ID Kartu, Waktu) --> PROCESS (Validasi & Catat) --> OUTPUT (Status & Rekap)',
+        example: 'Siswa menempelkan kartu RFID pukul 06.50 WIB → sistem memverifikasi UID di database → status "Hadir Tepat Waktu" tampil dan tersimpan di rekap harian.',
+        hint: 'Pisahkan secara tepat mana yang termasuk perangkat/data Input, logika Process, dan hasil/tampilan Output pada soal sistem absensi.',
+        table: null
+      },
+      {
+        id: 'inf-02',
+        grade: 'Kelas 10',
+        subject: 'Informatika',
+        code: 'INF-02',
+        title: 'Konversi Bilangan & Penjumlahan Biner',
+        summary: 'Sistem bilangan biner berbasis 2 hanya menggunakan digit 0 dan 1 (bit). Konversi desimal ke biner dilakukan dengan membagi bilangan desimal dengan 2 secara berulang lalu menyusun sisa pembagian dari bawah ke atas. Penjumlahan biner mengikuti aturan 0+0=0, 0+1=1, 1+0=1, dan 1+1=10 (tulis 0, carry/simpan 1 ke bit berikutnya).',
+        formula: 'Biner ke Desimal: Σ (bit × 2ⁿ)   |   1₂ + 1₂ = 10₂ (0, simpan 1)',
+        formulaCopy: 'Biner ke Desimal: Sum(bit * 2^n) | 1_2 + 1_2 = 10_2',
+        example: 'Desimal 13 → 13/2=6 (sisa 1), 6/2=3 (sisa 0), 3/2=1 (sisa 1), 1/2=0 (sisa 1) → 1101₂. Cek: 1×8 + 1×4 + 0×2 + 1×1 = 13.',
+        hint: 'Gunakan kalkulator mini di bawah ini untuk menguji konversi desimal ↔ biner secara langsung saat mengerjakan soal.',
+        table: null,
+        hasBinaryCalc: true
+      },
+      {
+        id: 'inf-03',
+        grade: 'Kelas 10',
+        subject: 'Informatika',
+        code: 'INF-03',
+        title: 'Tabel Pengujian Black-Box Sistem Absensi',
+        summary: 'Pengujian Black-Box menguji fungsionalitas perangkat lunak berdasarkan input dan output yang diharapkan tanpa perlu melihat kode program di dalamnya—mencakup skenario kondisi normal (positif) maupun kondisi tidak valid/batas (negatif).',
+        formula: 'Skenario Uji = Masukan (Input) + Kondisi + Keluaran Diharapkan (Expected Output)',
+        formulaCopy: 'Skenario Uji = Masukan (Input) + Kondisi + Keluaran Diharapkan (Expected Output)',
+        example: 'Jika kartu tidak terdaftar dipindai, sistem harus menolak akses dan menampilkan pesan "Kartu Tidak Dikenal" tanpa error aplikasi.',
+        hint: 'Periksa kasus uji normal dan kasus gagal/error pada tabel Black-Box di bawah ini untuk menjawab soal pengujian sistem.',
+        table: {
+          caption: 'Tabel Pengujian Black-Box Sistem Absensi',
+          headers: ['ID Uji', 'Skenario / Masukan', 'Keluaran Diharapkan (Expected)', 'Status'],
+          rows: [
+            ['TC-01', 'Tap kartu valid sebelum jam masuk (06.45)', 'Tercatat "Hadir", notifikasi sukses muncul', 'Valid / Pass'],
+            ['TC-02', 'Tap kartu valid setelah batas jam masuk (07.15)', 'Tercatat "Terlambat", selisih waktu tersimpan', 'Valid / Pass'],
+            ['TC-03', 'Tap kartu yang sama dua kali di hari yang sama', 'Muncul info "Sudah Absen Hari Ini", tidak ganda', 'Valid / Pass'],
+            ['TC-04', 'Tap kartu belum terdaftar / UID kosong', 'Akses ditolak, tampil pesan "Kartu Tidak Terdaftar"', 'Valid / Pass']
+          ]
+        }
+      },
+
+      // ==================== 4. MATEMATIKA (KELAS 10) ====================
+      {
+        id: 'mat-01',
+        grade: 'Kelas 10',
+        subject: 'Matematika',
+        code: 'MAT-01',
+        title: 'Bentuk Umum & Akar Persamaan Kuadrat',
+        summary: 'Persamaan kuadrat dalam variabel x memiliki bentuk umum ax² + bx + c = 0 dengan a, b, c bilangan real dan a ≠ 0. Akar-akar persamaan kuadrat (x₁ dan x₂) adalah nilai x yang memenuhi persamaan tersebut, dapat dicari dengan pemfaktoran, melengkapkan kuadrat sempurna, atau rumus ABC.',
+        formula: 'ax² + bx + c = 0 (a ≠ 0)   |   x₁,₂ = (-b ± √(b² - 4ac)) / (2a)',
+        formulaCopy: 'ax^2 + bx + c = 0 (a != 0) | x1,2 = (-b +- sqrt(b^2 - 4ac)) / (2a)',
+        example: 'Untuk x² - 5x + 6 = 0 → (x - 2)(x - 3) = 0, sehingga akar-akarnya adalah x₁ = 2 dan x₂ = 3.',
+        hint: 'Pastikan persamaan disusun ke bentuk baku = 0 terlebih dahulu sebelum menentukan nilai a, b, dan c.',
+        table: null
+      },
+      {
+        id: 'mat-02',
+        grade: 'Kelas 10',
+        subject: 'Matematika',
+        code: 'MAT-02',
+        title: 'Diskriminan & Teorema Vieta',
+        summary: 'Diskriminan (D = b² - 4ac) menentukan jenis akar persamaan kuadrat: D > 0 (dua akar real berbeda), D = 0 (satu akar real kembar), dan D < 0 (tidak memiliki akar real). Teorema Vieta menghubungkan jumlah dan hasil kali akar langsung dengan koefisien persamaan.',
+        formula: 'D = b² - 4ac   |   x₁ + x₂ = -b/a   |   x₁ · x₂ = c/a',
+        formulaCopy: 'D = b^2 - 4ac | x1 + x2 = -b/a | x1 * x2 = c/a',
+        example: 'Pada 2x² - 8x + 6 = 0 (a = 2, b = -8, c = 6): D = (-8)² - 4(2)(6) = 64 - 48 = 16 > 0; x₁ + x₂ = 8/2 = 4; x₁·x₂ = 6/2 = 3.',
+        hint: 'Gunakan kalkulator mini Diskriminan & Akar di bawah ini untuk mengecek nilai D, jumlah/hasil kali akar, dan akar realnya.',
+        table: null,
+        hasQuadCalc: true
+      },
+      {
+        id: 'mat-03',
+        grade: 'Kelas 10',
+        subject: 'Matematika',
+        code: 'MAT-03',
+        title: 'Pemodelan Matematika Proyek Absensi',
+        summary: 'Pemodelan matematika menerjemahkan situasi nyata pada proyek absensi—seperti kuota kapasitas perangkat, estimasi biaya operasional/perangkat, atau pola jumlah tap harian—ke dalam bentuk persamaan atau fungsi matematika agar dapat dianalisis dan diprediksi.',
+        formula: 'Total Biaya / Kapasitas = Biaya Tetap + (Tarif per Unit × Jumlah Unit)',
+        formulaCopy: 'Total Biaya / Kapasitas = Biaya Tetap + (Tarif per Unit * Jumlah Unit)',
+        example: 'Jika 1 reader/modul absensi melayani maksimal n siswa dan ada x titik pemindaian dengan pola kuadratik/linier, substitusikan nilai variabel sesuai konteks soal.',
+        hint: 'Catat makna tiap variabel (x, y, atau t) dan satuannya sebelum menyusun atau menghitung model matematika.',
+        table: null
+      },
+
+      // ==================== 5. BIOLOGI (KELAS 10) ====================
+      {
+        id: 'bio-01',
+        grade: 'Kelas 10',
+        subject: 'Biologi',
+        code: 'BIO-01',
+        title: 'Fenomena Menarik Peran Fungi (Jamur)',
+        summary: 'Fungi (jamur) memiliki peran ekologis dan bioteknologis yang luas: mikoriza bersimbiosis mutualisme dengan akar tanaman untuk memperluas penyerapan air dan mineral (terutama fosfat); pengurai (dekomposer) menguraikan bahan organik kompleks; bioindikator sensitif terhadap perubahan lingkungan; jamur entomopatogen menginfeksi serangga hama; mikoremediasi menyerap/mengurai polutan; serta senyawa β-glukan pada dinding sel fungi bermanfaat bagi kesehatan/imunitas.',
+        formula: 'Mikoriza (Akar + Hifa) ──▶ Serapan Nutrisi & Ketahanan Tumbuhan Meningkat',
+        formulaCopy: 'Mikoriza (Akar + Hifa) --> Serapan Nutrisi & Ketahanan Tumbuhan Meningkat',
+        example: 'Mikoriza membantu tanaman tumbuh pada tanah miskin hara, sedangkan fungi entomopatogen dapat dimanfaatkan sebagai agens hayati pengendali hama.',
+        hint: 'Hubungkan istilah kunci (mikoriza, dekomposer, bioindikator, entomopatogen, mikoremediasi, β-glukan) dengan fungsi spesifiknya di soal.',
+        table: null
+      },
+      {
+        id: 'bio-02',
+        grade: 'Kelas 10',
+        subject: 'Biologi',
+        code: 'BIO-02',
+        title: 'Keterkaitan Fungi dengan Sumber Daya Hayati Berkelanjutan',
+        summary: 'Pemanfaatan fungi mendukung keberlanjutan sumber daya hayati karena mengurangi ketergantungan pada pupuk kimia sintetis dan pestisida kimia berlebih, mendaur ulang limbah organik menjadi nutrisi tanah, membantu pemulihan lahan tercemar (mikoremediasi), serta menjaga keseimbangan rantai makanan dan keanekaragaman hayati.',
+        formula: 'Pemanfaatan Fungi Tepat Guna ──▶ Efisiensi Input Kimia & Kelestarian Ekosistem',
+        formulaCopy: 'Pemanfaatan Fungi Tepat Guna --> Efisiensi Input Kimia & Kelestarian Ekosistem',
+        example: 'Penerapan mikoriza dan dekomposer jamur pada pertanian ramah lingkungan menjaga kesuburan tanah jangka panjang sekaligus menekan pencemaran air tanah.',
+        hint: 'Fokus pada dampak jangka panjang terhadap kelestarian lingkungan, efisiensi sumber daya alam, dan keberlanjutan ekosistem.',
+        table: null
+      }
+    ];
+
+    // State aplikasi
+    let cards = [];
+    let settings = { ...DEFAULT_SETTINGS };
+    let activeSubject = 'ALL';
+    let activeGrade = 'ALL';
+    let searchQuery = '';
+    let expandedCardIds = new Set();
+    let customizeMode = false;
+    let allExpanded = false;
+
+    function loadState() {
+      try {
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.settings);
+        if (savedSettings) {
+          settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+        }
+      } catch (e) {
+        settings = { ...DEFAULT_SETTINGS };
+      }
+
+      try {
+        const savedCards = localStorage.getItem(STORAGE_KEYS.cards);
+        if (savedCards) {
+          const parsed = JSON.parse(savedCards);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            cards = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        // Fallback ke data bawaan
+      }
+      cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+    }
+
+    function saveCards() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.cards, JSON.stringify(cards));
+      } catch (e) {
+        showToast('Gagal menyimpan ke localStorage', 'error');
+      }
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+      } catch (e) {
+        showToast('Gagal menyimpan pengaturan', 'error');
+      }
+    }
+
+    function applySettingsToUI() {
+      document.documentElement.style.setProperty('--accent-color', settings.accentColor || '#7C3AED');
+      document.documentElement.style.setProperty('--accent-dark', settings.accentDark || '#6D28D9');
+      document.documentElement.style.setProperty('--accent-soft', settings.accentSoft || '#EDE9FE');
+
+      const badgeTeamEl = document.getElementById('badgeTeamName');
+      const subTeamEl = document.getElementById('subTeamInfo');
+      const footerTeamEl = document.getElementById('footerTeamText');
+
+      if (badgeTeamEl) badgeTeamEl.textContent = settings.teamName || 'Tim Eduventure';
+      if (subTeamEl) subTeamEl.textContent = settings.classInfo || 'Panduan Materi Game Eduventure';
+      if (footerTeamEl) footerTeamEl.textContent = settings.teamName || 'Tim Eduventure';
+
+      const titleEl = document.getElementById('heroTitle');
+      if (titleEl) {
+        const fullTitle = settings.heroTitle || 'Panduan Materi Lengkap Eduventure';
+        const cleanTitle = fullTitle.replace(/eduventure/i, '').trim();
+        titleEl.innerHTML = cleanTitle
+          ? `${escapeHtml(cleanTitle)} <span style="color: var(--accent-color);">Eduventure</span>`
+          : `<span style="color: var(--accent-color);">${escapeHtml(fullTitle)}</span>`;
+      }
+
+      const barTitle = document.getElementById('barTitleInput');
+      const barTeam = document.getElementById('barTeamInput');
+      const barGame = document.getElementById('barGameUrlInput');
+      if (barTitle && document.activeElement !== barTitle) barTitle.value = settings.heroTitle || '';
+      if (barTeam && document.activeElement !== barTeam) barTeam.value = settings.teamName || '';
+      if (barGame && document.activeElement !== barGame) barGame.value = settings.gameUrl || '';
+
+      const gameInp = document.getElementById('quickGameUrlInput');
+      if (gameInp && settings.gameUrl) gameInp.value = settings.gameUrl;
+    }
+
+    function liveUpdateFromBar() {
+      settings.heroTitle = document.getElementById('barTitleInput').value || 'Panduan Materi Lengkap Eduventure';
+      settings.teamName = document.getElementById('barTeamInput').value || 'Tim Eduventure';
+      settings.gameUrl = document.getElementById('barGameUrlInput').value.trim();
+      saveSettings();
+      applySettingsToUI();
+    }
+
+    function pickAccent(mainHex, darkHex, softHex) {
+      settings.accentColor = mainHex;
+      settings.accentDark = darkHex;
+      settings.accentSoft = softHex;
+      saveSettings();
+      applySettingsToUI();
+      showToast(`Aksen warna diubah ke ${mainHex}`);
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      const subjects = ['ALL', 'Kimia', 'Fisika', 'Informatika', 'Matematika', 'Biologi'];
+      const gradeFiltered = activeGrade === 'ALL' ? cards : cards.filter(c => c.grade === activeGrade);
+
+      container.innerHTML = subjects.map(subj => {
+        const count = subj === 'ALL'
+          ? gradeFiltered.length
+          : gradeFiltered.filter(c => c.subject === subj).length;
+        const isActive = activeSubject === subj;
+        const label = subj === 'ALL' ? 'Semua Mapel' : subj;
+        const iconHtml = subj === 'ALL'
+          ? '<i class="fa-solid fa-layer-group"></i>'
+          : `<i class="fa-solid ${SUBJECT_META[subj]?.icon || 'fa-book'}"></i>`;
+
+        return `
+          <button
+            type="button"
+            onclick="selectSubject('${subj}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0 border ${
+              isActive
+                ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-xs'
+                : 'bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#5B557E] hover:text-[#1E1B4B] border-[#DDD6FE]'
+            }"
+          >
+            ${iconHtml}
+            <span>${label}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] ${
+              isActive ? 'bg-white/20 text-white' : 'bg-white text-[#6D28D9] border border-[#DDD6FE]'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGrade(grade) {
+      activeGrade = grade;
+      document.querySelectorAll('.grade-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-grade') === grade;
+        btn.className = isSelected
+          ? 'grade-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#7C3AED] text-white shadow-2xs'
+          : 'grade-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5B557E] hover:text-[#1E1B4B]';
+      });
+      renderCategoryTabs();
+      renderCards();
+    }
+
+    function selectSubject(subj) {
+      activeSubject = subj;
+      renderCategoryTabs();
+      renderCards();
+    }
+
+    function handleSearchInput() {
+      const input = document.getElementById('searchInput');
+      searchQuery = input.value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('flex');
+      } else {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+      renderCards();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      searchQuery = '';
+      handleSearchInput();
+      input.focus();
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById('searchInput');
+      input.value = term;
+      handleSearchInput();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetFilters() {
+      activeSubject = 'ALL';
+      activeGrade = 'ALL';
+      selectGrade('ALL');
+      clearSearch();
+    }
+
+    function getFilteredCards() {
+      return cards.filter(card => {
+        const matchGrade = activeGrade === 'ALL' || card.grade === activeGrade;
+        const matchSubject = activeSubject === 'ALL' || card.subject === activeSubject;
+        if (!matchGrade || !matchSubject) return false;
+
+        if (!searchQuery) return true;
+        const searchable = [
+          card.code,
+          card.grade,
+          card.subject,
+          card.title,
+          card.summary,
+          card.formula,
+          card.example,
+          card.hint,
+          card.table ? JSON.stringify(card.table) : '',
+          card.extraTable ? JSON.stringify(card.extraTable) : ''
+        ].join(' ').toLowerCase();
+
+        return searchable.includes(searchQuery);
+      });
+    }
+
+    function renderSingleTable(tableObj) {
+      if (!tableObj || !Array.isArray(tableObj.headers) || !Array.isArray(tableObj.rows)) return '';
+      return `
+        <div class="mt-3 rounded-xl border border-[#DDD6FE] overflow-hidden bg-white">
+          ${tableObj.caption ? `<div class="px-3 py-2 bg-[#F5F3FF] border-b border-[#EDE9FE] text-[11px] font-bold text-[#6D28D9]">${escapeHtml(tableObj.caption)}</div>` : ''}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#EDE9FE]/70 text-[#1E1B4B] border-b border-[#DDD6FE]">
+                  ${tableObj.headers.map(h => `<th class="py-2 px-2.5 font-bold whitespace-nowrap">${escapeHtml(h)}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#EDE9FE] text-[#1E1B4B]">
+                ${tableObj.rows.map(row => `
+                  <tr class="hover:bg-[#F5F3FF]/60 transition">
+                    ${row.map(cell => `<td class="py-2 px-2.5 align-top">${escapeHtml(cell)}</td>`).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBinaryCalculatorWidget() {
+      return `
+        <div class="mt-3 p-3.5 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE]">
+          <div class="text-[11px] font-extrabold text-[#6D28D9] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-calculator"></i> Kalkulator Mini Konversi Desimal ↔ Biner
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block font-semibold text-[#1E1B4B] mb-1">Desimal ke Biner</label>
+              <div class="flex gap-1.5">
+                <input type="number" min="0" max="65535" id="calcDecInput" placeholder="Misal: 13" oninput="calcDecToBin()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-mono" />
+              </div>
+              <div id="calcDecResult" class="mt-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#EDE9FE] font-mono text-[#6D28D9] font-bold min-h-[30px]">
+                Biner: -
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-[#1E1B4B] mb-1">Biner ke Desimal</label>
+              <div class="flex gap-1.5">
+                <input type="text" id="calcBinInput" placeholder="Misal: 1101" oninput="calcBinToDec()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-mono" />
+              </div>
+              <div id="calcBinResult" class="mt-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#EDE9FE] font-mono text-[#6D28D9] font-bold min-h-[30px]">
+                Desimal: -
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuadCalculatorWidget() {
+      return `
+        <div class="mt-3 p-3.5 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE]">
+          <div class="text-[11px] font-extrabold text-[#6D28D9] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-square-root-variable"></i> Kalkulator Mini Diskriminan &amp; Akar (ax² + bx + c = 0)
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div>
+              <label class="block font-semibold text-[#1E1B4B] mb-1">a (≠ 0)</label>
+              <input type="number" step="any" id="quadA" value="1" oninput="calcQuadratic()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#1E1B4B] mb-1">b</label>
+              <input type="number" step="any" id="quadB" value="-5" oninput="calcQuadratic()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#1E1B4B] mb-1">c</label>
+              <input type="number" step="any" id="quadC" value="6" oninput="calcQuadratic()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD6FE] focus:border-[#7C3AED] focus:outline-none font-mono" />
+            </div>
+          </div>
+          <div id="quadResult" class="mt-2 px-3 py-2 rounded-lg bg-white border border-[#EDE9FE] text-xs text-[#1E1B4B] font-mono leading-relaxed">
+            D = 1 | x₁ + x₂ = 5 | x₁·x₂ = 6 | Akar: x₁ = 3, x₂ = 2
+          </div>
+        </div>
+      `;
+    }
+
+    function calcDecToBin() {
+      const raw = document.getElementById('calcDecInput')?.value;
+      const out = document.getElementById('calcDecResult');
+      if (!out) return;
+      if (raw === '' || raw === undefined) {
+        out.textContent = 'Biner: -';
+        return;
+      }
+      const num = parseInt(raw, 10);
+      if (isNaN(num) || num < 0) {
+        out.textContent = 'Biner: Masukkan bilangan bulat ≥ 0';
+        return;
+      }
+      out.textContent = `Biner: ${num.toString(2)}₂`;
+    }
+
+    function calcBinToDec() {
+      const raw = (document.getElementById('calcBinInput')?.value || '').trim();
+      const out = document.getElementById('calcBinResult');
+      if (!out) return;
+      if (!raw) {
+        out.textContent = 'Desimal: -';
+        return;
+      }
+      if (!/^[01]+$/.test(raw)) {
+        out.textContent = 'Desimal: Hanya boleh digit 0 dan 1';
+        return;
+      }
+      const dec = parseInt(raw, 2);
+      out.textContent = `Desimal: ${dec}₁₀`;
+    }
+
+    function calcQuadratic() {
+      const out = document.getElementById('quadResult');
+      if (!out) return;
+      const a = parseFloat(document.getElementById('quadA')?.value);
+      const b = parseFloat(document.getElementById('quadB')?.value);
+      const c = parseFloat(document.getElementById('quadC')?.value);
+
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        out.textContent = 'Isi nilai a, b, dan c dengan angka valid.';
+        return;
+      }
+      if (a === 0) {
+        out.textContent = 'Nilai a tidak boleh 0 pada persamaan kuadrat.';
+        return;
+      }
+
+      const D = b * b - 4 * a * c;
+      const sumRoots = -b / a;
+      const prodRoots = c / a;
+      const fmt = n => Number.isInteger(n) ? String(n) : Number(n.toFixed(4)).toString();
+
+      let rootText = '';
+      if (D > 0) {
+        const sqrtD = Math.sqrt(D);
+        const x1 = (-b + sqrtD) / (2 * a);
+        const x2 = (-b - sqrtD) / (2 * a);
+        rootText = `Akar real berbeda: x₁ = ${fmt(x1)}, x₂ = ${fmt(x2)}`;
+      } else if (D === 0) {
+        const x = -b / (2 * a);
+        rootText = `Akar kembar: x₁ = x₂ = ${fmt(x)}`;
+      } else {
+        rootText = 'Tidak memiliki akar real (D < 0)';
+      }
+
+      out.textContent = `D = ${fmt(D)} | x₁ + x₂ = ${fmt(sumRoots)} | x₁·x₂ = ${fmt(prodRoots)} | ${rootText}`;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const countEl = document.getElementById('resultCount');
+      const filtered = getFilteredCards();
+
+      const gradeLabel = activeGrade === 'ALL' ? 'Semua Jenjang' : activeGrade;
+      const subjLabel = activeSubject === 'ALL' ? 'Semua Mapel' : activeSubject;
+      countEl.textContent = `${filtered.length} materi (${gradeLabel} • ${subjLabel})`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(card => {
+        const meta = SUBJECT_META[card.subject] || SUBJECT_META.Kimia;
+        const isExpanded = allExpanded || expandedCardIds.has(card.id);
+        const isKelas11 = card.grade === 'Kelas 11';
+        const gradeBadgeClass = isKelas11
+          ? 'bg-amber-100 text-amber-800 border-amber-200'
+          : 'bg-[#EDE9FE] text-[#6D28D9] border-[#DDD6FE]';
+
+        return `
+          <article id="card-${escapeHtml(card.id)}" class="bg-white rounded-2xl border border-[#DDD6FE] border-l-4 ${meta.accentBorder} shadow-xs hover:shadow-md transition-all duration-200 p-5 flex flex-col justify-between">
+            <div>
+              <!-- Header Kartu -->
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-bold ${meta.badgeBg}">
+                    <i class="fa-solid ${meta.icon}"></i>
+                    ${escapeHtml(card.subject)}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg border text-[11px] font-extrabold ${gradeBadgeClass}">
+                    ${escapeHtml(card.grade || 'Kelas 10')}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#F5F3FF] border border-[#DDD6FE] text-[#1E1B4B] font-mono text-[11px] font-bold">
+                    ${escapeHtml(card.code)}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onclick="openEditCardModal('${escapeHtml(card.id)}')"
+                    title="Edit materi ini"
+                    class="w-7 h-7 rounded-lg bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#6D28D9] border border-[#DDD6FE] text-xs flex items-center justify-center transition"
+                  >
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  ${customizeMode ? `
+                    <button
+                      type="button"
+                      onclick="deleteCard('${escapeHtml(card.id)}')"
+                      title="Hapus kartu"
+                      class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs flex items-center justify-center transition"
+                    >
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Judul & Ringkasan -->
+              <h2 class="mt-3 text-base sm:text-lg font-extrabold text-[#1E1B4B] leading-snug">
+                ${escapeHtml(card.title)}
+              </h2>
+              <p class="mt-2 text-xs sm:text-sm text-[#4A446B] leading-relaxed">
+                ${escapeHtml(card.summary)}
+              </p>
+
+              <!-- Kotak Rumus + Tombol Salin -->
+              ${card.formula ? `
+                <div class="mt-3.5 p-3 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] flex items-start justify-between gap-2">
+                  <div class="text-xs font-mono font-semibold text-[#1E1B4B] leading-relaxed break-words">
+                    ${escapeHtml(card.formula)}
+                  </div>
+                  <button
+                    type="button"
+                    onclick="copyFormulaText(${JSON.stringify(card.formulaCopy || card.formula)})"
+                    class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#EDE9FE] text-[#6D28D9] border border-[#DDD6FE] text-[11px] font-bold shrink-0 transition flex items-center gap-1"
+                    title="Salin rumus"
+                  >
+                    <i class="fa-regular fa-copy"></i> Salin
+                  </button>
+                </div>
+              ` : ''}
+
+              <!-- Detail Perluasan (Contoh, Tabel, Kalkulator Mini, Petunjuk Misi) -->
+              <div id="details-${escapeHtml(card.id)}" class="${isExpanded ? 'block' : 'hidden'} mt-3.5 pt-3 border-t border-dashed border-[#DDD6FE] space-y-2.5 text-xs sm:text-sm">
+                ${card.example ? `
+                  <div class="p-3 rounded-xl bg-[#FAF8FF] border border-[#EDE9FE]">
+                    <div class="text-[11px] font-extrabold text-[#6D28D9] uppercase tracking-wider mb-1">
+                      <i class="fa-solid fa-lightbulb mr-1"></i> Contoh Penerapan
+                    </div>
+                    <p class="text-xs text-[#1E1B4B] leading-relaxed">${escapeHtml(card.example)}</p>
+                  </div>
+                ` : ''}
+
+                ${renderSingleTable(card.table)}
+                ${renderSingleTable(card.extraTable)}
+                ${card.hasBinaryCalc ? renderBinaryCalculatorWidget() : ''}
+                ${card.hasQuadCalc ? renderQuadCalculatorWidget() : ''}
+
+                ${card.hint ? `
+                  <div class="p-3 rounded-xl bg-[#EDE9FE]/65 border border-[#DDD6FE]">
+                    <div class="text-[11px] font-extrabold text-[#6D28D9] uppercase tracking-wider mb-1">
+                      <i class="fa-solid fa-compass mr-1"></i> Petunjuk Misi Game Eduventure
+                    </div>
+                    <p class="text-xs text-[#1E1B4B] leading-relaxed">${escapeHtml(card.hint)}</p>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Footer Kartu: Tombol Perluas / Ciutkan Detail -->
+            <div class="mt-4 pt-2.5 border-t border-[#F5F3FF] flex items-center justify-between">
+              <span class="text-[11px] text-[#7C749E] font-medium">
+                ${card.table ? 'Termasuk tabel data' : (card.hasBinaryCalc || card.hasQuadCalc ? 'Termasuk kalkulator mini' : 'Panduan cepat')}
+              </span>
+              <button
+                type="button"
+                onclick="toggleCardDetail('${escapeHtml(card.id)}')"
+                class="text-xs font-bold text-[#6D28D9] hover:text-[#7C3AED] flex items-center gap-1 transition"
+              >
+                <span>${isExpanded ? 'Ciutkan Detail' : 'Lihat Detail & Petunjuk'}</span>
+                <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px]"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (cards.some(c => c.hasQuadCalc)) {
+        calcQuadratic();
+      }
+    }
+
+    function toggleCardDetail(id) {
+      if (expandedCardIds.has(id)) {
+        expandedCardIds.delete(id);
+      } else {
+        expandedCardIds.add(id);
+      }
+      renderCards();
+    }
+
+    function toggleAllDetails() {
+      allExpanded = !allExpanded;
+      if (!allExpanded) {
+        expandedCardIds.clear();
+      }
+      const label = document.getElementById('toggleAllLabel');
+      const icon = document.querySelector('#toggleAllBtn i');
+      if (allExpanded) {
+        label.textContent = 'Ciutkan Semua';
+        icon.className = 'fa-solid fa-angles-up text-[#7C3AED]';
+      } else {
+        label.textContent = 'Perluas Semua';
+        icon.className = 'fa-solid fa-angles-down text-[#7C3AED]';
+      }
+      renderCards();
+    }
+
+    function toggleCustomizeMode() {
+      customizeMode = !customizeMode;
+      const banner = document.getElementById('customizeBanner');
+      const btn = document.getElementById('customizeModeBtn');
+      if (customizeMode) {
+        banner.classList.remove('hidden');
+        btn.classList.remove('bg-[#EDE9FE]', 'text-[#6D28D9]', 'border-[#C4B5FD]');
+        btn.classList.add('bg-[#6D28D9]', 'text-white', 'border-[#6D28D9]');
+      } else {
+        banner.classList.add('hidden');
+        btn.classList.remove('bg-[#6D28D9]', 'text-white', 'border-[#6D28D9]');
+        btn.classList.add('bg-[#EDE9FE]', 'text-[#6D28D9]', 'border-[#C4B5FD]');
+      }
+      renderCards();
+    }
+
+    function openAddCardModal(defaultGrade = 'Kelas 11') {
+      document.getElementById('cardModalTitle').querySelector('span').textContent = 'Tambah Kartu Materi Baru';
+      document.getElementById('editCardId').value = '';
+      document.getElementById('cardGrade').value = defaultGrade;
+      document.getElementById('cardSubject').value = 'Kimia';
+      document.getElementById('cardCode').value = defaultGrade === 'Kelas 11' ? 'KIM-11-01' : 'KIM-10-04';
+      document.getElementById('cardTitle').value = '';
+      document.getElementById('cardSummary').value = '';
+      document.getElementById('cardFormula').value = '';
+      document.getElementById('cardFormulaCopy').value = '';
+      document.getElementById('cardExample').value = '';
+      document.getElementById('cardHint').value = '';
+
+      const modal = document.getElementById('cardModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openEditCardModal(id) {
+      const card = cards.find(c => c.id === id);
+      if (!card) return;
+
+      document.getElementById('cardModalTitle').querySelector('span').textContent = `Edit Materi • ${card.code}`;
+      document.getElementById('editCardId').value = card.id;
+      document.getElementById('cardGrade').value = card.grade || 'Kelas 10';
+      document.getElementById('cardSubject').value = card.subject || 'Kimia';
+      document.getElementById('cardCode').value = card.code || '';
+      document.getElementById('cardTitle').value = card.title || '';
+      document.getElementById('cardSummary').value = card.summary || '';
+      document.getElementById('cardFormula').value = card.formula || '';
+      document.getElementById('cardFormulaCopy').value = card.formulaCopy || card.formula || '';
+      document.getElementById('cardExample').value = card.example || '';
+      document.getElementById('cardHint').value = card.hint || '';
+
+      const modal = document.getElementById('cardModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCardModal() {
+      const modal = document.getElementById('cardModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveCardFromModal(event) {
+      event.preventDefault();
+      const editId = document.getElementById('editCardId').value.trim();
+      const grade = document.getElementById('cardGrade').value;
+      const subject = document.getElementById('cardSubject').value;
+      const code = document.getElementById('cardCode').value.trim();
+      const title = document.getElementById('cardTitle').value.trim();
+      const summary = document.getElementById('cardSummary').value.trim();
+      const formula = document.getElementById('cardFormula').value.trim();
+      const formulaCopy = document.getElementById('cardFormulaCopy').value.trim() || formula;
+      const example = document.getElementById('cardExample').value.trim();
+      const hint = document.getElementById('cardHint').value.trim();
+
+      if (editId) {
+        const idx = cards.findIndex(c => c.id === editId);
+        if (idx !== -1) {
+          cards[idx] = {
+            ...cards[idx],
+            grade,
+            subject,
+            code,
+            title,
+            summary,
+            formula,
+            formulaCopy,
+            example,
+            hint
+          };
+          expandedCardIds.add(editId);
+          showToast(`Materi "${code}" diperbarui`);
+        }
+      } else {
+        const newId = `custom-${Date.now()}`;
+        const newCard = {
+          id: newId,
+          grade,
+          subject,
+          code,
+          title,
+          summary,
+          formula,
+          formulaCopy,
+          example,
+          hint,
+          table: null
+        };
+        cards.push(newCard);
+        expandedCardIds.add(newId);
+        showToast(`Materi ${grade} (${code}) ditambahkan`);
+      }
+
+      saveCards();
+      renderCategoryTabs();
+      renderCards();
+      closeCardModal();
+    }
+
+    function deleteCard(id) {
+      const target = cards.find(c => c.id === id);
+      cards = cards.filter(c => c.id !== id);
+      expandedCardIds.delete(id);
+      saveCards();
+      renderCategoryTabs();
+      renderCards();
+      showToast(`Kartu ${target ? target.code : ''} dihapus`);
+    }
+
+    function resetAllToDefault() {
+      cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      settings = { ...DEFAULT_SETTINGS };
+      expandedCardIds.clear();
+      allExpanded = false;
+      localStorage.removeItem(STORAGE_KEYS.cards);
+      localStorage.removeItem(STORAGE_KEYS.settings);
+      applySettingsToUI();
+      renderCategoryTabs();
+      renderCards();
+      showToast('Semua data dikembalikan ke bawaan Kelas 10');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('setTeamName').value = settings.teamName || '';
+      document.getElementById('setClassInfo').value = settings.classInfo || '';
+      document.getElementById('setHeroTitle').value = settings.heroTitle || '';
+      document.getElementById('setGameUrl').value = settings.gameUrl || '';
+      document.getElementById('setAccentColor').value = settings.accentColor || '#7C3AED';
+      const modal = document.getElementById('settingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSettingsFromModal(event) {
+      event.preventDefault();
+      settings.teamName = document.getElementById('setTeamName').value.trim() || 'Tim Eduventure';
+      settings.classInfo = document.getElementById('setClassInfo').value.trim() || 'Panduan Materi Game Eduventure';
+      settings.heroTitle = document.getElementById('setHeroTitle').value.trim() || 'Panduan Materi Lengkap Eduventure';
+      settings.gameUrl = document.getElementById('setGameUrl').value.trim();
+      settings.accentColor = document.getElementById('setAccentColor').value || '#7C3AED';
+      settings.accentDark = settings.accentColor;
+      saveSettings();
+      applySettingsToUI();
+      closeSettingsModal();
+      showToast('Identitas & pengaturan disimpan');
+    }
+
+    function openGameModal() {
+      const input = document.getElementById('quickGameUrlInput');
+      if (input) input.value = settings.gameUrl || '';
+      const modal = document.getElementById('gameModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGameModal() {
+      const modal = document.getElementById('gameModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveAndLaunchGame() {
+      const input = document.getElementById('quickGameUrlInput');
+      const url = (input?.value || '').trim();
+      if (!url) {
+        showToast('Masukkan link game Eduventure terlebih dahulu', 'error');
+        return;
+      }
+      settings.gameUrl = url;
+      saveSettings();
+      applySettingsToUI();
+      closeGameModal();
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyFormulaText(text) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Rumus disalin ke clipboard');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Rumus disalin ke clipboard');
+      } catch (e) {
+        showToast('Gagal menyalin rumus', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportJsonData() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        settings,
+        cards
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      triggerDownload(blob, 'eduventure-codex-materi.json');
+      showToast('Data materi diunduh (.json)');
+    }
+
+    function exportStandaloneHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      // Kosongkan container dinamis agar dirender ulang dari DEFAULT_CARDS & DEFAULT_SETTINGS yang sudah diperbarui
+      const cardsGrid = clone.querySelector('#cardsGrid');
+      const categoryTabs = clone.querySelector('#categoryTabs');
+      if (cardsGrid) cardsGrid.innerHTML = '';
+      if (categoryTabs) categoryTabs.innerHTML = '';
+
+      const scripts = clone.querySelectorAll('script');
+      const mainScript = scripts[scripts.length - 1];
+      if (mainScript) {
+        let updatedCode = mainScript.textContent;
+        updatedCode = updatedCode.replace(
+          /const DEFAULT_CARDS = \[[\s\S]*?\n    \];/,
+          `const DEFAULT_CARDS = ${JSON.stringify(cards, null, 2)};`
+        );
+        updatedCode = updatedCode.replace(
+          /const DEFAULT_SETTINGS = \{[\s\S]*?\n    \};/,
+          `const DEFAULT_SETTINGS = ${JSON.stringify(settings, null, 2)};`
+        );
+        mainScript.textContent = updatedCode;
+      }
+
+      const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      triggerDownload(blob, 'index.html');
+      showToast('File index.html hasil editan berhasil diunduh');
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastText');
+
+      text.textContent = message;
+      if (type === 'error') {
+        inner.className = 'px-4 py-2.5 rounded-xl bg-rose-900 text-white shadow-lg border border-rose-700 flex items-center gap-2.5 text-xs sm:text-sm font-medium';
+        icon.className = 'fa-solid fa-circle-exclamation text-rose-300';
+      } else {
+        inner.className = 'px-4 py-2.5 rounded-xl bg-[#1E1B4B] text-white shadow-lg border border-[#7C3AED]/40 flex items-center gap-2.5 text-xs sm:text-sm font-medium';
+        icon.className = 'fa-solid fa-circle-check text-violet-300';
+      }
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Shortcut '/' untuk fokus ke pencarian dan 'Escape' untuk menutup modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        document.getElementById('searchInput')?.focus();
+      } else if (e.key === 'Escape') {
+        closeCardModal();
+        closeSettingsModal();
+        closeGameModal();
+      }
+    });
+
+    // Inisialisasi aplikasi
+    loadState();
+    applySettingsToUI();
+    renderCategoryTabs();
+    renderCards();
+  </script>
+</body>
+</html>
